@@ -7,7 +7,8 @@ import {
   registerUser,
   verifyOTP,
 } from "../controllers/auth.controller.js";
-import { protect } from "../middleware/auth.middleware.js";
+import { protect } from "../middlewares/auth.middleware.js";
+import { authorizeRoles } from "../middlewares/role.middleware.js";
 
 const router = express.Router();
 
@@ -17,5 +18,9 @@ router.post("/login", loginUser);
 router.post("/refresh-token", refreshAccessToken);
 router.post("/logout", logoutUser);
 router.get("/me", protect, getCurrentUser);
+// Example of a protected route with role-based access control
+router.get("/admin-dashboard", protect, authorizeRoles("admin"), (req, res) => {
+  res.json({ message: "Welcome Admin 🚀" });
+});
 
 export default router;
